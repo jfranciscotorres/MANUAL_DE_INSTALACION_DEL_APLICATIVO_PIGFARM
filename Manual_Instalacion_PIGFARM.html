@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de Instalación - PigFarm</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --primary: #4a8f29;
+      --primary-dark: #2e5e1a;
+      --secondary: #6aaf4b;
+      --light: #f5f9f1;
+      --dark: #1e3b12;
+      --accent: #a5d68f;
+      --background: #f0f7eb;
+      --warning: #ff9800;
+      --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      --texture: url('pigfarm_logo.');
+      --green-bg-texture: url('granja.png');
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: var(--background);
+      background-image: var(--texture);
+      color: var(--dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+      font-family: 'Open Sans', sans-serif;
+      position: relative;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: var(--green-bg-texture);
+      background-size: cover;
+      background-position: center;
+      z-index: -1;
+      opacity: 0.40;
+      pointer-events: none;
+    }
+
+    .printable-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .portada {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+      border-bottom: 8px solid var(--primary-dark);
+      z-index: 2;
+    }
+    
+    .portada::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('fondo.png');
+      background-size: cover;
+      z-index: 0;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+    
+    .pig-illustration {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 300px;
+      height: 200px;
+      background-size: contain;
+      opacity: 0.3;
+      z-index: 2;
+    }
+    
+    .hand-drawn {
+      position: absolute;
+      opacity: 0.1;
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    .hand-drawn.pig-1 {
+      top: 10%;
+      left: 5%;
+      width: 120px;
+      height: 80px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><path d="M40,100 Q60,40 100,50 Q140,60 160,100 Q170,120 150,130 Q130,140 100,140 Q70,140 50,130 Q30,120 40,100 Z" fill="none" stroke="%231e3b12" stroke-width="2" stroke-linecap="round"/><circle cx="80" cy="80" r="15" fill="none" stroke="%231e3b12" stroke-width="2"/><circle cx="120" cy="80" r="15" fill="none" stroke="%231e3b12" stroke-width="2"/></svg>') no-repeat;
+    }
+    
+    .hand-drawn.pig-2 {
+      bottom: 20%;
+      right: 10%;
+      width: 100px;
+      height: 70px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><path d="M30,80 Q50,30 90,40 Q130,50 150,80 Q160,100 140,110 Q120,120 90,120 Q60,120 40,110 Q20,100 30,80 Z" fill="none" stroke="%231e3b12" stroke-width="2" stroke-linecap="round"/><circle cx="70" cy="70" r="10" fill="none" stroke="%231e3b12" stroke-width="2"/><circle cx="110" cy="70" r="10" fill="none" stroke="%231e3b12" stroke-width="2"/></svg>') no-repeat;
+    }
+    
+    .logos {
+      position: absolute;
+      top: 30px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 30px;
+      z-index: 3;
+    }
+    
+    .logo {
+      width: 100px;
+      height: 100px;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      text-indent: -9999px;
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+      background-color: rgb(255, 255, 255);
+      padding: 10px;
+    }
+    
+    .logo.sena {
+      background-image: url('sena_logo.png');
+    }
+    
+    .logo.pig {
+      background-image: url('pigfarm_logo.png');
+    }
+    
+    .portada-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .title-box {
+      margin-bottom: 40px;
+      padding: 30px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      border: 3px solid var(--accent);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+    }
+    
+    .title-box::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      background: url('agua.png');
+      z-index: -1;
+    }
+    
+    .title-box h1 {
+      font-size: 2.9rem;
+      font-weight: 900 !important;
+      font-family: 'Montserrat Black', sans-serif !important;
+      text-shadow: none;
+      -webkit-text-stroke: 1px white;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      color: rgb(7, 7, 7);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .title-box .pigfarm-title {
+      font-size: 5.5rem;
+      letter-spacing: 3px;
+      line-height: 1;
+      color: white;
+      margin: 15px 0;
+      text-transform: uppercase;
+      text-shadow: 
+        3px 3px 0 var(--primary-dark),
+        6px 6px 0 rgba(0, 0, 0, 0.3);
+      font-family: 'Bungee Shade', cursive;
+      background: linear-gradient(45deg, #cd052a, #0acae4, #030e38);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient 5s ease infinite;
+      background-size: 200% 200%;
+    }
+    
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .title-box h2 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    /* MODIFICACIÓN PRINCIPAL: Contenedor de pestañas */
+    .tabs-container {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .tab-button {
+      flex: 1 1 auto;
+      min-width: 180px;
+      max-width: 220px;
+      background: rgba(5, 62, 62, 0.9);
+      border: 2px solid var(--accent);
+      border-radius: 5px;
+      padding: 20px 10px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 110px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .tab-button:hover {
+      transform: translateY(-3px);
+      background: rgba(2, 10, 43, 0.95);
+    }
+    
+    .tab-button .icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      transition: transform 0.3s ease;
+      color: var(--accent);
+    }
+    
+    .tab-button:hover .icon {
+      transform: scale(1.1);
+    }
+    
+    .watermark {
+      position: absolute;
+      font-weight: 900 !important;
+      font-family: 'Montserrat Black', sans-serif !important;
+      text-shadow: none;
+      -webkit-text-stroke: 1px rgb(18, 17, 17);
+      bottom: 20px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 2.1rem;
+      color: white;
+      z-index: 2;
+      font-weight: 600;
+      padding: 12px;
+      font-style: italic;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    }
+    
+    .content-section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+      position: relative;
+    }
+    
+    .content-section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      padding: 10px 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .breadcrumbs a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      transition: color 0.3s;
+      font-weight: 600;
+    }
+    
+    .breadcrumbs a:hover {
+      text-decoration: underline;
+      color: var(--secondary);
+    }
+    
+    .breadcrumbs .separator {
+      margin: 0 8px;
+      color: var(--secondary);
+    }
+    
+    .section-title {
+      color: var(--primary-dark);
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid var(--secondary);
+      position: relative;
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+    }
+    
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 150px;
+      height: 3px;
+      background: var(--primary);
+    }
+    
+    .section-title .title-icon {
+      font-size: 2rem;
+      margin-right: 15px;
+      color: var(--primary);
+      background: rgba(74, 143, 41, 0.15);
+      padding: 12px;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--secondary);
+    }
+    
+    .content-box {
+      background: rgba(245, 249, 241, 0.9);
+      border-radius: 5px;
+      padding: 35px;
+      margin-bottom: 40px;
+      border-left: 5px solid var(--primary);
+      transition: all 0.3s ease;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--accent);
+      position: relative;
+    }
+    
+    .content-box::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      bottom: 10px;
+      left: 10px;
+      border: 1px solid rgba(106, 175, 75, 0.2);
+      pointer-events: none;
+      border-radius: 3px;
+    }
+    
+    .content-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .content-box p {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--dark);
+    }
+    
+    /* CORRECCIÓN DEFINITIVA: Eliminar viñetas nativas */
+    .content-box ul, 
+    .note-box ul {
+      list-style-type: none !important;
+      padding-left: 0 !important;
+    }
+
+    .content-box ul li, 
+    .note-box ul li {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .content-box ul li::before, 
+    .note-box ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    /* Mantener listas ordenadas sin viñetas */
+    .content-box ol {
+      list-style-type: none;
+      padding-left: 0;
+      counter-reset: step-counter;
+    }
+
+    .content-box ol li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 35px;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .content-box ol li::before {
+      content: counter(step-counter) ".";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    
+    .requisito-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    
+    .requisito-box {
+      background: rgba(245, 249, 241, 0.95);
+      border-radius: 5px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+      box-shadow: var(--card-shadow);
+      border-top: 4px solid var(--primary);
+      border: 1px solid var(--accent);
+      position: relative;
+    }
+    
+    .requisito-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--primary), var(--primary-dark));
+    }
+    
+    .requisito-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+    
+    .requisito-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .requisito-icon {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-right: 15px;
+      flex-shrink: 0;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(74, 143, 41, 0.1);
+      border-radius: 50%;
+      border: 2px solid var(--secondary);
+    }
+    
+    .requisito-box h3 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    
+    .requisito-box p {
+      margin: 10px 0;
+      font-size: 1.05rem;
+      color: #555;
+      line-height: 1.7;
+    }
+    
+    .requisito-footer {
+      margin-top: auto;
+      padding-top: 15px;
+      font-size: 0.9rem;
+      color: var(--secondary);
+      font-style: italic;
+      border-top: 1px dashed var(--accent);
+    }
+    
+    .browser-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .browser-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100px;
+      padding: 12px;
+      background: rgba(245, 249, 241, 0.7);
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      border: 1px solid var(--accent);
+    }
+    
+    .browser-item:hover {
+      background: rgba(245, 249, 241, 1);
+      transform: translateY(-3px);
+    }
+    
+    .browser-icon {
+      width: 50px;
+      height: 50px;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      margin-bottom: 8px;
+    }
+    
+    .browser-name {
+      font-size: 0.85rem;
+      text-align: center;
+      color: var(--dark);
+      font-weight: 600;
+    }
+    
+    .note-box {
+      background: rgba(165, 214, 143, 0.3);
+      border-left: 4px solid var(--primary);
+      padding: 20px;
+      margin: 30px 0;
+      border-radius: 0 5px 5px 0;
+      position: relative;
+    }
+    
+    .note-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><rect width="10" height="10" fill="none" stroke="%234a8f29" stroke-width="0.2" opacity="0.1"/></svg>');
+      z-index: -1;
+    }
+    
+    .note-box h4 {
+      margin-top: 0;
+      color: var(--primary-dark);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .note-box h4 i {
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+    
+    .note-box p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--dark);
+    }
+    
+    .requirement-item {
+      background: rgba(217, 242, 230, 0.7);
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 25px;
+      border-radius: 5px;
+      padding: 20px;
+      border-left: 4px solid var(--primary);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--accent);
+    }
+    
+    .requirement-item::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary);
+    }
+    
+    .requirement-icon {
+      font-size: 1.8rem;
+      color: var(--primary-dark);
+      margin-right: 18px;
+      min-width: 50px;
+      text-align: center;
+      background: rgba(74, 143, 41, 0.1);
+      padding: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--secondary);
+    }
+    
+    .requirement-content {
+      flex: 1;
+    }
+    
+    .requirement-title {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    
+    .requirement-details {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #555;
+    }
+    
+    .requirement-note {
+      background: rgba(165, 214, 143, 0.4);
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      border-left: 3px solid var(--primary);
+    }
+    
+    .requirement-subsection {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px dashed var(--accent);
+    }
+    
+    .requirement-subtitle {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--secondary);
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--primary-dark);
+      color: var(--light);
+      margin-top: 80px;
+      position: relative;
+      border-top: 8px solid var(--primary);
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: linear-gradient(to right, var(--accent), var(--secondary));
+    }
+    
+    .footer p {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 25px;
+    }
+    
+    .footer-links a {
+      color: var(--accent);
+      font-size: 1.3rem;
+      transition: all 0.3s ease;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(46, 94, 26, 0.7);
+      border: 1px solid var(--accent);
+    }
+    
+    .footer-links a:hover {
+      color: white;
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+    
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .tabs-container {
+        flex-wrap: wrap;
+        max-width: 900px;
+      }
+      .tab-button {
+        min-width: 160px;
+        flex: 1 1 160px;
+      }
+    }
+    
+    @media (max-width: 900px) {
+      .tabs-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .tab-button {
+        min-width: 140px;
+      }
+      
+      .title-box h1 {
+        font-size: 1.6rem;
+      }
+      
+      .title-box .pigfarm-title {
+        font-size: 4rem;
+      }
+      
+      .title-box h2 {
+        font-size: 1.4rem;
+      }
+      
+      .logo {
+        width: 80px;
+        height: 80px;
+      }
+    }
+    
+    @media (max-width: 700px) {
+      .tabs-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 500px) {
+      .tabs-container {
+        grid-template-columns: 1fr;
+      }
+      .tab-button {
+        width: 100%;
+        max-width: none;
+      }
+      
+      .title-box h1 {
+        font-size: 1.4rem;
+      }
+      
+      .title-box .pigfarm-title {
+        font-size: 3rem;
+      }
+      
+      .title-box h2 {
+        font-size: 1.2rem;
+      }
+      
+      .portada-content {
+        padding: 15px;
+      }
+      
+      .logo {
+        width: 70px;
+        height: 70px;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .requisito-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .requirement-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .requirement-icon {
+        margin-bottom: 15px;
+      }
+      
+      .pig-illustration {
+        width: 200px;
+        height: 150px;
+      }
+    }
+    
+    /* Nuevos estilos para la sección de instalación local */
+    .step-number {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 30px;
+      margin-right: 10px;
+      font-weight: bold;
+    }
+    
+    .terminal-output {
+      background: #2d2d2d;
+      color: #f0f0f0;
+      padding: 15px;
+      border-radius: 5px;
+      font-family: monospace;
+      margin: 15px 0;
+      overflow-x: auto;
+    }
+    
+    .terminal-line {
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
+    
+    .terminal-command {
+      color: #4CAF50;
+    }
+    
+    .terminal-path {
+      color: #FF9800;
+    }
+    
+    .terminal-comment {
+      color: #9E9E9E;
+      font-style: italic;
+    }
+    
+    .terminal-url {
+      color: #2196F3;
+    }
+    
+    .terminal-warning {
+      color: #FF5252;
+    }
+    
+    .command-block {
+      background: #f5f5f5;
+      border-left: 4px solid var(--primary);
+      padding: 10px 15px;
+      margin: 15px 0;
+      font-family: monospace;
+      font-size: 1rem;
+    }
+    
+    .port-container {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+    }
+    
+    .port-box {
+      flex: 0 0 48%;
+      background: rgba(74, 143, 41, 0.1);
+      border-radius: 5px;
+      padding: 15px;
+      text-align: center;
+      border: 1px solid var(--accent);
+    }
+    
+    .port-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    
+    /* Nuevos estilos para funcionalidades - SIN ALTERAR DISEÑO */
+    .functionality-container {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      /* Nuevo: cuadro blanco con bordes redondeados */
+      background-color: white;
+      padding: 15px;
+      border-radius: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      border: 1px solid #e0e0e0;
+    }
+    
+    .functionality-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .functionality-btn:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      background: var(--primary-dark);
+    }
+    
+    .functionality-btn.print {
+      background: #2196F3;
+    }
+    
+    .functionality-btn.email {
+      background: #FF5722;
+    }
+    
+    .functionality-btn.pdf {
+      background: #F44336;
+    }
+    
+    .functionality-btn.download {
+      background: #4CAF50;
+    }
+    
+    .functionality-btn.share {
+      background: #9C27B0;
+    }
+    
+    .tooltip {
+      position: absolute;
+      right: 70px;
+      background: var(--dark);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    
+    .functionality-btn:hover .tooltip {
+      opacity: 1;
+    }
+    
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 5px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 10000;
+      opacity: 0;
+      transform: translateX(100px);
+      transition: all 0.4s ease;
+    }
+    
+    .notification.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    /* CORRECCIÓN PRINCIPAL: Estilos para impresión */
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      
+      body::after {
+        display: none;
+      }
+      
+      .printable-content {
+        position: static;
+        width: 100%;
+        height: auto;
+      }
+      
+      .functionality-container,
+      .notification,
+      .watermark,
+      .functionality-btn {
+        display: none !important;
+      }
+      
+      .portada {
+        height: auto;
+        min-height: 100vh;
+        box-shadow: none;
+        border-bottom: 1px solid var(--primary-dark);
+      }
+      
+      .portada::before {
+        opacity: 0.1;
+      }
+      
+      .title-box {
+        background: white !important;
+        border: 2px solid black;
+      }
+      
+      .title-box h1 {
+        color: black !important;
+        -webkit-text-stroke: 0;
+        text-shadow: none;
+      }
+      
+      .title-box .pigfarm-title {
+        background: none !important;
+        -webkit-text-fill-color: black;
+        color: black !important;
+        text-shadow: none;
+      }
+      
+      .title-box h2 {
+        color: black !important;
+      }
+      
+      .content-section {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-before: always;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      
+      .content-box, .requirement-item, .note-box, .requisito-box {
+        background: white !important;
+        border: 1px solid black !important;
+        color: black !important;
+        box-shadow: none !important;
+      }
+      
+      .footer {
+        background: white !important;
+        color: black !important;
+        border-top: 2px solid black;
+        margin-top: 0;
+      }
+      
+      .tabs-container {
+        display: none;
+      }
+      
+      .hand-drawn, .pig-illustration {
+        display: none;
+      }
+      
+      .breadcrumbs {
+        display: none;
+      }
+      
+      .footer-links {
+        display: none;
+      }
+      
+      a {
+        color: black !important;
+        text-decoration: underline;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Contenedor principal para contenido imprimible -->
+  <div class="printable-content">
+    <!-- Portada -->
+    <div class="portada">
+      <div class="pig-illustration"></div>
+      <div class="hand-drawn pig-1"></div>
+      <div class="hand-drawn pig-2"></div>
+      
+      <div class="logos">
+        <div class="logo sena">SENA</div>
+        <div class="logo pig">PigFarm</div>
+      </div>
+      
+      <div class="portada-content">
+        <div class="title-box">
+          <h1>MANUAL DE INSTALACIÓN DEL APLICATIVO</h1>
+          <div class="pigfarm-title">PIGFARM</div>
+        </div>
+        
+        <!-- Contenedor de pestañas modificado -->
+        <div class="tabs-container">
+          <div class="tab-button" onclick="showSection('descripcion')" data-section="descripcion">
+            <div class="icon"><i class="fas fa-book-open"></i></div>
+            Descripción
+          </div>
+          
+          <div class="tab-button" onclick="showSection('instalacion')" data-section="instalacion">
+            <div class="icon"><i class="fas fa-cogs"></i></div>
+            Instalación
+          </div>
+          
+          <div class="tab-button" onclick="showSection('inicio')" data-section="inicio">
+            <div class="icon"><i class="fas fa-rocket"></i></div>
+            Inicio rápido
+          </div>
+          
+          <div class="tab-button" onclick="showSection('antes-de-iniciar')" data-section="antes-de-iniciar">
+            <div class="icon"><i class="fas fa-info-circle"></i></div>
+            Antes de iniciar
+          </div>
+          
+          <div class="tab-button" onclick="showSection('requisitos')" data-section="requisitos">
+            <div class="icon"><i class="fas fa-server"></i></div>
+            Requisitos
+          </div>
+          
+          <!-- NUEVO BOTÓN PARA LA SECCIÓN DE INSTALACIÓN LOCAL -->
+          <div class="tab-button" onclick="showSection('instalacion-local')" data-section="instalacion-local">
+            <div class="icon"><i class="fas fa-laptop-house"></i></div>
+            Instalación local
+          </div>
+        </div>
+      </div>
+      
+      <div class="watermark">PARA PEQUEÑAS GRANJAS RURALES</div>
+    </div>
+    
+    <!-- Sección Descripción -->
+    <div id="descripcion" class="content-section active">
+      <div class="breadcrumbs">
+        <a href="#"><i class="fas fa-home"></i> Inicio</a>
+        <span class="separator">/</span>
+        <span>Descripción</span>
+      </div>
+      
+      <h2 class="section-title">
+        <div class="title-icon"><i class="fas fa-book-open"></i></div>
+        Descripción General del Sistema
+      </h2>
+      
+      <div class="content-box">
+        <p>PigFarm es un sistema de información diseñado específicamente para mejorar la gestión porcina en pequeñas granjas rurales. Su objetivo principal es optimizar el control de datos sobre alimentación, sanidad, reproducción y crecimiento de los cerdos en una plataforma fácil de usar y accesible desde un navegador web.</p>
+        
+        <div class="note-box">
+          <h4><i class="fas fa-lightbulb"></i> Beneficios clave</h4>
+          <p>PigFarm permite a los pequeños productores mejorar la trazabilidad de sus animales, optimizar los recursos alimenticios y llevar un control sanitario preciso, todo desde una interfaz intuitiva y accesible.</p>
+        </div>
+        
+        <h3>Características principales</h3>
+        <ul>
+          <li><strong>Registro detallado:</strong> Edad, raza, peso e historial de vacunas de cada cerdo</li>
+          <li><strong>Control sanitario:</strong> Seguimiento de vacunas aplicadas y próximas dosis</li>
+          <li><strong>Sistema de roles:</strong> Acceso diferenciado para administrador, granjero y veterinario</li>
+          <li><strong>Reportes avanzados:</strong> Generación de reportes descargables e historial de cambios</li>
+          <li><strong>Funcionamiento offline:</strong> Ideal para zonas rurales sin conexión constante</li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Sección Instalación -->
+    <div id="instalacion" class="content-section">
+      <div class="breadcrumbs">
+        <a href="#"><i class="fas fa-home"></i> Inicio</a>
+        <span class="separator">/</span>
+        <span>Instalación</span>
+      </div>
+      
+      <h2 class="section-title">
+        <div class="title-icon"><i class="fas fa-cogs"></i></div>
+        Configuración de Instalación
+      </h2>
+      
+      <div class="content-box">
+        <p>En el caso del sistema PigFarm, la instalación puede clasificarse como "típica", ya que sigue un proceso estandarizado que permite que cualquier usuario con conocimientos básicos pueda implementarlo sin mayores dificultades. Sin embargo, también es posible realizar una instalación personalizada, especialmente si se desea ajustar el entorno a condiciones específicas de red o configuración avanzada de base de datos.</p>
+        
+        <div class="note-box">
+          <h4><i class="fas fa-info-circle"></i> Tipos de instalación</h4>
+          <p>Durante este proceso, es importante diferenciar dos componentes principales:</p>
+          <ul>
+            <li><strong>Backend (API):</strong> desarrollado en Python con Flask, encargado de la lógica de negocio y la conexión con la base de datos MySQL.</li>
+            <li><strong>Frontend (interfaz web):</strong> construido con Vite y Vue, se encarga de la interacción con el usuario y la visualización de la información.</li>
+          </ul>
+        </div>
+        
+        <p>En algunos entornos, sobre todo en granjas que manejan varias computadoras, puede considerarse esta instalación como una implementación local distribuida, donde cada equipo debe tener su propia copia funcional.</p>
+        
+        <p>A lo largo de este manual se detallan ambos tipos de instalación para que puedas escoger la que más se ajuste a tus necesidades.</p>
+        
+        <p>El sistema fue pensado para funcionar en entornos locales (offline), lo que lo hace ideal para zonas rurales sin conexión constante a internet. Adicionalmente, es posible extenderlo a una red local en caso de querer usarlo en varios dispositivos dentro de una misma granja.</p>
+      </div>
+    </div>
+    
+    <!-- Sección Inicio Rápido -->
+    <div id="inicio" class="content-section">
+      <div class="breadcrumbs">
+        <a href="#"><i class="fas fa-home"></i> Inicio</a>
+        <span class="separator">/</span>
+        <span>Inicio rápido</span>
+      </div>
+      
+      <h2 class="section-title">
+        <div class="title-icon"><i class="fas fa-rocket"></i></div>
+        Configuración Mínima de Inicio Rápido
+      </h2>
+      
+      <div class="content-box">
+        <p>Para que puedas comenzar a trabajar con PigFarm lo más rápido posible, esta sección te servirá como una guía de arranque sencillo. Aquí te explico de forma resumida lo que necesitas hacer para tener el sistema funcionando en tu equipo en cuestión de minutos.</p>
+        
+        <p>En lugar de hacer una instalación compleja, solo sigue estos puntos básicos:</p>
+        
+        <ol>
+          <li>Verifica los requisitos del sistema: asegúrate de tener Windows 10/11, al menos 4 GB de RAM y MySQL instalado.</li>
+          <li>Prepara las carpetas del proyecto: copia en tu equipo las carpetas del backend (pigfarm-api) y del frontend (pigfarm-frontend).</li>
+          <li>Ejecuta el backend (API) desde Visual Studio Code o terminal, usando el entorno virtual de Python.</li>
+          <li>Levanta el frontend con Vite usando <code>npm run dev</code>.</li>
+          <li>Accede al sistema desde tu navegador, entrando a <code>http://localhost:5173</code>.</li>
+        </ol>
+        
+        <div class="note-box">
+          <h4><i class="fas fa-exclamation-triangle"></i> Consejo importante</h4>
+          <p>No necesitas ningún cableado especial ni instalación física adicional, ya que el sistema se ejecuta completamente en software local.</p>
+          <p>Además, si sigues todas las instrucciones paso a paso que están en este manual, vas a lograr que todo funcione correctamente desde el principio, sin errores, y evitarás confusiones o bloqueos. Esto no solo te ahorra tiempo, sino que mejora tu experiencia y te permite dedicarte a lo más importante: gestionar tu granja de forma fácil y eficiente.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Nueva Sección Antes de Iniciar -->
+    <div id="antes-de-iniciar" class="content-section">
+      <div class="breadcrumbs">
+        <a href="#"><i class="fas fa-home"></i> Inicio</a>
+        <span class="separator">/</span>
+        <span>Antes de iniciar</span>
+      </div>
+      
+      <h2 class="section-title">
+        <div class="title-icon"><i class="fas fa-info-circle"></i></div>
+        Antes de Iniciar
+      </h2>
+      
+      <div class="content-box">
+        <p>Antes de empezar a usar el sistema PigFarm, ten en cuenta estas indicaciones clave para evitar errores durante la instalación y el uso:</p>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-desktop"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 1. Instalación local</div>
+            <div class="requirement-details">
+              <p>PigFarm es una aplicación que funciona de forma local. Si deseas utilizarla en varios equipos (por ejemplo, en diferentes computadores de una granja o centro de control), deberás hacer la instalación manualmente en cada uno de ellos. No se trata de una aplicación en la nube.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-folder-open"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 2. Acceso a los archivos</div>
+            <div class="requirement-details">
+              <p>Para instalar la aplicación, asegúrate de tener acceso a las carpetas del proyecto: tanto el frontend como el backend. Estos archivos pueden ser compartidos mediante una memoria USB, CD o descargados desde una plataforma web autorizada.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-save"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 3. Ubicación del proyecto</div>
+            <div class="requirement-details">
+              <p>Una vez descargado o copiado el contenido, guarda la carpeta completa del proyecto PigFarm en una ubicación segura de tu equipo (por ejemplo, dentro de "Documentos").</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 4. No modificar archivos</div>
+            <div class="requirement-details">
+              <p>No muevas ni cambies el nombre de las carpetas, y mucho menos elimines archivos internos del sistema. Todo el contenido que viene dentro de la carpeta es necesario para el funcionamiento correcto del sistema, y cualquier cambio puede generar errores o impedir que PigFarm se inicie adecuadamente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Sección Requisitos -->
+    <div id="requisitos" class="content-section">
+      <div class="breadcrumbs">
+        <a href="#"><i class="fas fa-home"></i> Inicio</a>
+        <span class="separator">/</span>
+        <span>Requisitos</span>
+      </div>
+      
+      <h2 class="section-title">
+        <div class="title-icon"><i class="fas fa-server"></i></div>
+        Requisitos del Sistema
+      </h2>
+      
+      <div class="content-box">
+        <p>Antes de comenzar con la instalación del sistema PigFarm, es importante verificar que el equipo donde se va a instalar cumpla con los requerimientos mínimos. Estos requisitos aseguran que la aplicación funcione de manera fluida, sin errores ni interrupciones.</p>
+        
+        <p>A continuación, detallo cada uno de los componentes necesarios, según las especificaciones recomendadas para entornos locales modernos, compatibles con Windows 11.</p>
+        
+        <!-- Procesador -->
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-microchip"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Procesador</div>
+            <div class="requirement-details">
+              <p>El sistema requiere un procesador con una frecuencia mínima de 1 GHz o superior. Debe contar con al menos 2 núcleos y tener una arquitectura de 64 bits, o bien ser parte de un sistema integrado en chip (SoC). Esto permite ejecutar correctamente tanto el backend (Flask) como el frontend (Vite+Vue), sin provocar cuellos de botella.</p>
+              <div class="requirement-note">
+                <i class="fas fa-laptop"></i> Si usas una laptop o equipo con procesadores recientes (i5 o Ryzen 5 en adelante), el sistema funcionará sin problema.
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Memoria RAM -->
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-memory"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Memoria RAM</div>
+            <div class="requirement-details">
+              <p>Se recomienda tener un mínimo de 4 GB de memoria RAM para ejecutar el sistema sin lentitud, aunque lo ideal sería contar con 8 GB si planeas tener varias ventanas o herramientas abiertas al mismo tiempo (como Visual Studio Code, navegador y terminal).</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Almacenamiento -->
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-hdd"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Almacenamiento</div>
+            <div class="requirement-details">
+              <p>Esta instalación requiere de 300 megabytes de espacio libre en el disco duro.</p>
+              <div class="requirement-subsection">
+                <div class="requirement-subtitle">📁 Espacio adicional:</div>
+                <p>Este espacio también incluye la base de datos MySQL y posibles registros generados por los usuarios.</p>
+              </div>
+              <div class="requirement-subsection">
+                <div class="requirement-subtitle">💻 Almacenamiento externo (opcional):</div>
+                <p>Si vas a mover el sistema entre varios equipos o deseas hacer copias de seguridad periódicas, es útil contar con una memoria USB o disco externo donde guardar la base de datos (.sql) o la carpeta completa del proyecto.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Firmware del sistema -->
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-cog"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Firmware del Sistema</div>
+            <div class="requirement-details">
+              <p>Es importante que el firmware del equipo esté configurado para trabajar con modo UEFI y que el arranque seguro (Secure Boot) esté habilitado si vas a instalar en entornos Windows modernos. Esto mejora la seguridad general del sistema operativo y garantiza compatibilidad con algunas bibliotecas.</p>
+              <div class="requirement-subsection">
+                <div class="requirement-subtitle">🔐 Módulo TPM (solo en sistemas Windows 11):</div>
+                <p>Si estás instalando en una máquina con Windows 11, asegúrate de que el equipo tenga habilitado el módulo de seguridad TPM 2.0, ya que es un requisito obligatorio del sistema operativo y puede interferir con algunas funciones si no está activo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Tarjeta gráfica -->
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-video"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Tarjeta Gráfica</div>
+            <div class="requirement-details">
+              <p>No se necesita una GPU dedicada. Una tarjeta gráfica integrada es más que suficiente, ya que PigFarm es una aplicación web. Lo importante es tener una buena resolución para visualizar correctamente la interfaz (mínimo 1366x768).</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Pantalla -->
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-desktop"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Pantalla</div>
+            <div class="requirement-details">
+              <p>Cualquier monitor o pantalla de portátil es válida, pero se recomienda que tenga buena calidad de contraste para facilitar la lectura de los formularios y reportes del sistema.</p>
+              <div class="requirement-note">
+                <i class="fas fa-adjust"></i> Si usas modo oscuro en tu sistema operativo, también es compatible.
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Conexión a Internet -->
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-wifi"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Conexión a Internet y Cuenta de Usuario</div>
+            <div class="requirement-details">
+              <p>Se requiere acceso a Internet en la instalación inicial para poder descargar todas las dependencias del sistema a través de pip y npm. Además, asegúrate de tener permisos de administrador en tu equipo para poder crear entornos virtuales y realizar configuraciones.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Navegador web -->
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-window-maximize"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Navegador Web</div>
+            <div class="requirement-details">
+              <p>Para acceder correctamente al sistema PigFarm desde el frontend, puedes utilizar cualquier navegador web moderno y actualizado, ya que la aplicación es completamente compatible con los estándares actuales de la web.</p>
+              <div class="requirement-note">
+                <i class="fas fa-star"></i> Le recomendamos usar Google Chrome o Firefox, este último es Software Libre.
+              </div>
+              
+              <div class="browser-container">
+                <div class="browser-item">
+                  <div class="browser-icon" style="background-image: url('chorme.png');"></div>
+                  <div class="browser-name">Chrome</div>
+                </div>
+                
+                <div class="browser-item">
+                  <div class="browser-icon" style="background-image: url('Firefox.png');"></div>
+                  <div class="browser-name">Firefox</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Servidor web local -->
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-server"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Servidor Web Local</div>
+            <div class="requirement-details">
+              <p>Para poder utilizar el sistema PigFarm correctamente en un entorno local, es necesario contar con un servidor que permita ejecutar tanto el backend como el frontend del aplicativo.</p>
+              <p>Este servidor puede estar basado en cualquier entorno de desarrollo web moderno, y lo ideal es que esté correctamente configurado antes de abrir la aplicación desde tu navegador.</p>
+              
+              <div class="requirement-subsection">
+                <div class="requirement-subtitle">Recomendaciones:</div>
+                <p>Se recomienda usar herramientas que integran servidores locales livianos y compatibles, como los que se configuran automáticamente al ejecutar los entornos de desarrollo de Python (para el backend) y Vite (para el frontend). Estas herramientas permiten levantar el sistema sin necesidad de instalar servidores web complejos.</p>
+              </div>
+              
+              <div class="requirement-subsection">
+                <div class="requirement-subtitle">Soluciones alternativas:</div>
+                <p>Si por alguna razón no puedes o no deseas usar esas herramientas, también es posible utilizar soluciones alternativas como XAMPP, WampServer, o servidores Apache de código abierto. Sin embargo, no es obligatorio instalar más de uno: con que el entorno que elijas esté bien configurado, será suficiente para acceder a PigFarm desde tu navegador.</p>
+              </div>
+              
+              <div class="requirement-note">
+                <i class="fas fa-exclamation-circle"></i> Importante: Asegúrate de que el servidor esté encendido y en funcionamiento antes de abrir la aplicación, ya que sin esto no podrás ingresar al sistema ni ver su interfaz web.
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Nota final -->
+        <div class="note-box">
+          <h4><i class="fas fa-check-circle"></i> Compatibilidad</h4>
+          <p>✅ La mayoría de los computadores actuales cumplen con lo necesario para ejecutar PigFarm sin problema. Aun así, te recomiendo revisar los requisitos del sistema y seguir los pasos de instalación tal como se indican en este manual, para que todo funcione correctamente.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- NUEVA SECCIÓN: Instalación en servidor local -->
+    <div id="instalacion-local" class="content-section">
+      <div class="breadcrumbs">
+        <a href="#"><i class="fas fa-home"></i> Inicio</a>
+        <span class="separator">/</span>
+        <span>Instalación Local</span>
+      </div>
+      
+      <h2 class="section-title">
+        <div class="title-icon"><i class="fas fa-laptop-house"></i></div>
+        Instalación en Servidor Local y Acceso desde Google Chrome
+      </h2>
+      
+      <div class="content-box">
+        <p>Esta sección explica cómo poner en marcha PigFarm en tu computador personal, utilizando un servidor local. La interfaz del sistema se visualiza desde el navegador, preferiblemente Google Chrome.</p>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-copy"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 1. Copia las carpetas</div>
+            <div class="requirement-details">
+              <p>Copia las carpetas del proyecto PigFarm (tanto backend como frontend) en una ubicación fija de tu computador, como <code>Documentos\PigFarm</code>.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fab fa-chrome"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 2. Instala Google Chrome</div>
+            <div class="requirement-details">
+              <p>Asegúrate de tener instalado Google Chrome como navegador predeterminado. Es la opción más compatible para visualizar la interfaz web del sistema.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fab fa-node-js"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 3. Instala Node.js</div>
+            <div class="requirement-details">
+              <p>Instala Node.js, que será el entorno necesario para ejecutar el frontend (la interfaz). Puedes descargarlo desde:</p>
+              <a href="https://nodejs.org" target="_blank" class="command-block">https://nodejs.org</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-terminal"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 4. Abre la terminal</div>
+            <div class="requirement-details">
+              <p>Una vez instalado Node.js, abre una terminal (CMD, PowerShell o VS Code) y dirígete a la carpeta del frontend (<code>pigfarm-frontend</code>).</p>
+            </div>
+          </div>
+        </div>
+        
+        <h3>CONFIGURANDO EL INGRESO</h3>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-server"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 5. INICIANDO EL BACKEND</div>
+            <div class="requirement-details">
+              <p>En una nueva terminal, ve a la carpeta del backend (<code>pigfarm-api</code>) y activa el entorno virtual si lo creaste, o simplemente ejecuta:</p>
+              <div class="terminal-output">
+                <div class="terminal-line terminal-path">pigfarm-api&gt;</div>
+                <div class="terminal-line terminal-command">python app.py</div>
+                <div class="terminal-line">* Serving Flask app 'app'</div>
+                <div class="terminal-line">* Debug mode: on</div>
+                <div class="terminal-line terminal-warning">WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.</div>
+                <div class="terminal-line">* Running on http://127.0.0.1:5000</div>
+              </div>
+              <p>Esto iniciará el servidor de Flask, que corre en la ruta: <a href="http://127.0.0.1:5000" target="_blank" class="terminal-url">http://127.0.0.1:5000</a></p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-desktop"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 6. INICIANDO EL FRONTEND</div>
+            <div class="requirement-details">
+              <p>En una nueva terminal, ve a la carpeta de frontend y ejecuta el servidor de frontend con el siguiente comando:</p>
+              <div class="command-block">npm run dev</div>
+              <p>Esto iniciará el entorno de desarrollo, y deberías ver en consola un mensaje como este:</p>
+              <div class="terminal-output">
+                <div class="terminal-line terminal-path">pigfarm-frontend&gt;</div>
+                <div class="terminal-line terminal-command">npm run dev</div>
+                <div class="terminal-line"></div>
+                <div class="terminal-line">➢ pigfarm-frontend@0.0.0 dev</div>
+                <div class="terminal-line">➢ vite</div>
+                <div class="terminal-line"></div>
+                <div class="terminal-line">VITE v6.3.5 ready in 2836 ms</div>
+                <div class="terminal-line"></div>
+                <div class="terminal-line">→ Local: <a href="http://localhost:5173/" target="_blank" class="terminal-url">http://localhost:5173/</a></div>
+                <div class="terminal-line">→ Network: use --host to expose</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-window-restore"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 7. Abre Google Chrome</div>
+            <div class="requirement-details">
+              <p>Abre Google Chrome e ingresa la dirección que se muestra, por lo general:</p>
+              <a href="http://localhost:5173" target="_blank" class="command-block">http://localhost:5173</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-sign-in-alt"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 8. Pantalla de inicio de sesión</div>
+            <div class="requirement-details">
+              <p>El sistema PigFarm debería cargar mostrando la pantalla de inicio de sesión.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-play"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 9. Comienza a operar</div>
+            <div class="requirement-details">
+              <p>Ha ingresado al Aplicativo - PigFarm, puede comenzar a operarlo.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="requirement-item">
+          <div class="requirement-icon"><i class="fas fa-redo"></i></div>
+          <div class="requirement-content">
+            <div class="requirement-title">Paso 10. Reabrir la aplicación</div>
+            <div class="requirement-details">
+              <p>Una vez haya cerrado el Aplicativo y desee volver a abrirlo, ingrese en Google Chrome el enlace:</p>
+              <a href="http://localhost:5173" target="_blank" class="command-block">http://localhost:5173</a>
+              <p>y pulse Enter.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="port-container">
+          <div class="port-box">
+            <div class="port-number">5000</div>
+            <p>Puerto del backend</p>
+            <p>Servidor Flask</p>
+          </div>
+          <div class="port-box">
+            <div class="port-number">5173</div>
+            <p>Puerto del frontend</p>
+            <p>Interfaz Vite</p>
+          </div>
+        </div>
+        
+        <div class="note-box">
+          <h4><i class="fas fa-exclamation-circle"></i> Ten en cuenta</h4>
+          <ul>
+            <li>No cambies la ubicación de las carpetas una vez configuradas.</li>
+            <li>Asegúrate de que ningún otro programa esté usando los puertos 5000 o 5173.</li>
+            <li>Puedes agregar íconos de acceso directo si quieres iniciar más rápido.</li>
+            <li>Este sistema es local: si cierras los servidores, el sistema dejará de estar disponible hasta que los vuelvas a ejecutar.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>© 2025 Aplicativo PigFarm - Manual de Instalación</p>
+      <p>Desarrollado para pequeños productores porcinos - Soporte técnico: soportepigfarm@gmail.com</p>
+      
+      <div class="footer-links">
+        <a href="https://github.com/" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="mailto:soportepigfarm@gmail.com" title="Enviar correo"><i class="fas fa-envelope"></i></a>
+        <a href="#" id="download-pdf" title="Descargar PDF"><i class="fas fa-file-pdf"></i></a>
+        <a href="#" id="download-app" title="Descargar aplicación"><i class="fas fa-download"></i></a>
+        <a href="#" onclick="printManual()" title="Imprimir"><i class="fas fa-print"></i></a>
+      </div>
+    </div>
+  </div> <!-- Fin de printable-content -->
+
+  <!-- Botones flotantes de funcionalidad - POSICIÓN ORIGINAL -->
+  <div class="functionality-container">
+    <div class="functionality-btn print" onclick="printManual()">
+      <i class="fas fa-print"></i>
+      <span class="tooltip">Imprimir manual completo</span>
+    </div>
+    <div class="functionality-btn email" onclick="sendEmail()">
+      <i class="fas fa-envelope"></i>
+      <span class="tooltip">Enviar por correo</span>
+    </div>
+    <div class="functionality-btn pdf" onclick="generatePDF()">
+      <i class="fas fa-file-pdf"></i>
+      <span class="tooltip">Generar PDF completo</span>
+    </div>
+    <div class="functionality-btn download" onclick="downloadApp()">
+      <i class="fas fa-download"></i>
+      <span class="tooltip">Descargar App</span>
+    </div>
+    <div class="functionality-btn share" onclick="sharePage()">
+      <i class="fas fa-share-alt"></i>
+      <span class="tooltip">Compartir</span>
+    </div>
+  </div>
+
+  <!-- Notificación -->
+  <div class="notification" id="notification">
+    Operación realizada con éxito!
+  </div>
+
+  <script>
+    // Función para mostrar secciones
+    function showSection(sectionId) {
+      // Ocultar todas las secciones
+      document.querySelectorAll('.content-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      
+      // Mostrar la sección seleccionada
+      document.getElementById(sectionId).classList.add('active');
+      
+      // Remover resaltado de todos los botones
+      document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.style.backgroundColor = 'rgba(5, 62, 62, 0.9)';
+      });
+      
+      // Resaltar el botón activo
+      const activeButton = document.querySelector(`.tab-button[data-section="${sectionId}"]`);
+      if (activeButton) {
+        activeButton.style.backgroundColor = 'rgba(2, 10, 43, 0.95)';
+      }
+      
+      // Desplazamiento suave
+      document.getElementById(sectionId).scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'start'
+      });
+    }
+    
+    // Inicializar con la primera sección visible
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('descripcion').classList.add('active');
+      
+      // Resaltar el botón de descripción al inicio
+      const activeButton = document.querySelector(`.tab-button[data-section="descripcion"]`);
+      if (activeButton) {
+        activeButton.style.backgroundColor = 'rgba(2, 10, 43, 0.95)';
+      }
+    });
+    
+    // Función para mostrar notificación
+    function showNotification(message) {
+      const notification = document.getElementById('notification');
+      notification.textContent = message;
+      notification.classList.add('show');
+      
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Funcionalidad de descarga de PDF
+    document.getElementById('download-pdf').addEventListener('click', function(e) {
+      e.preventDefault();
+      generatePDF();
+    });
+    
+    // Funcionalidad de descarga de aplicación
+    document.getElementById('download-app').addEventListener('click', function(e) {
+      e.preventDefault();
+      downloadApp();
+    });
+    
+    // GENERAR PDF COMPLETO (CORRECCIÓN PRINCIPAL)
+    function generatePDF() {
+      showNotification('Generando PDF del manual completo...');
+      
+      // Guardar la sección activa original
+      const originalActiveSection = document.querySelector('.content-section.active');
+      const originalActiveButton = document.querySelector('.tab-button[style*="background-color"]');
+      
+      // Mostrar todas las secciones temporalmente
+      document.querySelectorAll('.content-section').forEach(section => {
+        section.classList.add('active');
+        section.style.display = 'block';
+        section.style.opacity = '1';
+        section.style.transform = 'none';
+      });
+      
+      // Crear un contenedor especial para el PDF
+      const pdfContainer = document.createElement('div');
+      pdfContainer.id = 'pdf-container';
+      pdfContainer.style.width = '100%';
+      pdfContainer.style.position = 'absolute';
+      pdfContainer.style.left = '-9999px';
+      pdfContainer.style.top = '0';
+      pdfContainer.style.zIndex = '10000';
+      
+      // Clonar todo el contenido imprimible
+      const printableContent = document.querySelector('.printable-content').cloneNode(true);
+      pdfContainer.appendChild(printableContent);
+      
+      // Agregar estilos específicos para PDF
+      const style = document.createElement('style');
+      style.innerHTML = `
+        .content-section {
+          display: block !important;
+          opacity: 1 !important;
+          transform: none !important;
+          page-break-before: always;
+          margin: 20px auto !important;
+        }
+        .portada {
+          height: auto !important;
+          min-height: 100vh !important;
+        }
+        .functionality-container, .notification, .watermark {
+          display: none !important;
+        }
+      `;
+      pdfContainer.appendChild(style);
+      
+      // Agregar el contenedor al documento
+      document.body.appendChild(pdfContainer);
+      
+      // Configurar html2canvas para capturar todo el contenido
+      html2canvas(pdfContainer, {
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        scrollY: 0,
+        allowTaint: true
+      }).then(canvas => {
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        const pdf = new jspdf.jsPDF('p', 'mm', 'a4');
+        const imgWidth = 210; // Ancho A4
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+        
+        // Ajustar para múltiples páginas si es necesario
+        let heightLeft = imgHeight;
+        let position = 0;
+        const pageHeight = 297; // Altura A4
+        
+        // Primera página
+        pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+        
+        // Páginas adicionales
+        while (heightLeft >= 0) {
+          position = heightLeft - imgHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+          heightLeft -= pageHeight;
+        }
+        
+        // Guardar el PDF
+        pdf.save('manual-pigfarm-completo.pdf');
+        
+        // Eliminar el contenedor temporal
+        document.body.removeChild(pdfContainer);
+        
+        // Restaurar el estado original
+        document.querySelectorAll('.content-section').forEach(section => {
+          section.classList.remove('active');
+          section.style.display = '';
+          section.style.opacity = '';
+          section.style.transform = '';
+        });
+        originalActiveSection.classList.add('active');
+        if (originalActiveButton) {
+          originalActiveButton.style.backgroundColor = 'rgba(2, 10, 43, 0.95)';
+        }
+        
+        showNotification('PDF generado con éxito!');
+      }).catch(error => {
+        console.error('Error al generar PDF:', error);
+        showNotification('Error al generar el PDF');
+        if (pdfContainer.parentNode) {
+          document.body.removeChild(pdfContainer);
+        }
+        
+        // Restaurar el estado original en caso de error
+        document.querySelectorAll('.content-section').forEach(section => {
+          section.classList.remove('active');
+          section.style.display = '';
+          section.style.opacity = '';
+          section.style.transform = '';
+        });
+        originalActiveSection.classList.add('active');
+        if (originalActiveButton) {
+          originalActiveButton.style.backgroundColor = 'rgba(2, 10, 43, 0.95)';
+        }
+      });
+    }
+    
+    // Descargar la aplicación
+    function downloadApp() {
+      showNotification('Preparando descarga de la aplicación...');
+      setTimeout(() => {
+        showNotification('Descargando PigFarm.zip...');
+        
+        // Crear un enlace de descarga simulado
+        const link = document.createElement('a');
+        link.href = '#';
+        link.download = 'PigFarm.zip';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }, 1500);
+    }
+    
+    // Enviar por correo
+    function sendEmail() {
+      const subject = encodeURIComponent('Manual de Instalación PigFarm');
+      const body = encodeURIComponent('Aquí tienes el enlace al manual de instalación de PigFarm:\n\n' + window.location.href);
+      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+      showNotification('Abriendo cliente de correo...');
+    }
+    
+    // Compartir la página
+    function sharePage() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Manual de Instalación PigFarm',
+          text: 'Descubre cómo instalar y configurar PigFarm para tu granja porcina',
+          url: window.location.href
+        })
+        .then(() => showNotification('¡Gracias por compartir!'))
+        .catch(error => showNotification('Error al compartir: ' + error));
+      } else {
+        // Fallback para navegadores que no soportan Web Share API
+        const tempInput = document.createElement('input');
+        tempInput.value = window.location.href;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showNotification('Enlace copiado al portapapeles!');
+      }
+    }
+    
+    // Imprimir el manual completo
+    function printManual() {
+      showNotification('Preparando impresión del manual...');
+      setTimeout(() => {
+        window.print();
+        showNotification('Manual listo para imprimir!');
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
